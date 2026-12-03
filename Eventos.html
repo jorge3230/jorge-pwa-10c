@@ -1,0 +1,66 @@
+
+<button id="boton">
+    Boton1
+</button>
+ <h1> Ejemplo texto </h1>
+ <!--Texto es el nombre que identifica el parrafo que muestra el texto por el que pasaremos el mouse y que activa
+ el evento-->
+ <p id="texto"> Pasa el raton por aqui</p>
+ <select name="Carrera" id="carrera">
+    <option selected value="0"> Elige una opcion</option>
+    <optgroup label="TI">
+        <option value="1"> Desarrlllo de Software</option>
+        <option value="2"> Entornos Virtuales</option>
+    </optgroup>
+ </select>
+<script>
+    function elegircarrera(){
+        //obtenemos el valor de la opcio de la lista elegida por el usuario
+        seleccion = document.getElementById('carrera').value;
+        if(seleccion==0){
+            alert("debes elergir una especialidad")
+        } else if(seleccion == 1){
+            alert('inscrito a desarrollo de Software Multiplaforma');
+
+        }else if(seleccion == 2){
+            alert('inscrito a Entornos Virtuales y Negocios Digitales');
+
+        }
+    }
+
+ document.getElementById('carrera').addEventListener('change', elegircarrera);
+
+     /*var contador = 0;// variable
+    function mostrarmensaje(){ //función
+        contador=contador + 1;
+        alert('Has pasado el raton encima' + contador + 'veces');
+    } */
+    /*Asociamos el listener al elemto con id"texto" para el cual 
+    se asocia el evento  mouseenter que al detectar el pase de raton
+    por el texto ejecuta la funcion mostrarmensaje*/
+    /* document.getElementById('texto').addEventListener('mouseenter', mostrarmensaje);
+    function saludar(){
+        alert('Hola!') 
+//Eliminamos del boton la asoscion de la funcion saudar
+        document.getElementById('boton').removeEventListener('click',saludar);
+        //Asociamos al boton el nuevo click que activa la funcion despedirte
+        document.getElementById('boton').addEventListener('click',despedirte);
+        //asocimos al boton el evento incial clcik que activa la funcion saludar
+    }
+    function despedirte(){
+        alert('Adios!')
+        //Eliminamos del boton la asoscion de la funcion saudar
+        document.getElementById('boton').removeEventListener('click',despedirte);
+        //Asociamos al boton el nuevo click que activa la funcion despedirte
+        document.getElementById('boton').addEventListener('click',saludar);
+        //asocimos al boton el evento incial clcik que activa la funcion saludar
+    }
+    /* asociamos al elemnto como id"botton" el listener para el evento click
+    al presionar el boton se activa la funcion saludar */
+   /* document.getElementById('boton').addEventListener('click',saludar);
+   
+
+/*funcion saludar){
+        alert('este es un evento click que activa una funcion¡')
+    }*/
+</script>
